@@ -1,24 +1,15 @@
-BrightSteps Website Starter
-==========================
+BrightSteps Complete Website
+===========================
 
-Files:
-- index.html: Homepage
-- typing-practice.html: Typing practice for KG through Grade 3
+Included files:
+- index.html: BrightSteps homepage (original look and content, with Typing Games link)
+- typing-practice.html: Original typing practice curriculum preserved for KG through Grade 3 (6 lessons per grade), exact-match checks, stars, grade progress, and localStorage progress.
+- games.html: Six interactive typing games.
 
-How to open:
-1. Extract the ZIP file to a folder.
-2. Double-click index.html (or right-click > Open with > Chrome/Edge).
-3. Click Start Typing Practice.
-4. Select grade and lesson, type the displayed content, then click Check My Typing.
+How to use:
+1. Extract this ZIP file.
+2. Open index.html in Chrome or Edge.
+3. Choose Start Typing Practice to use the original lessons, or Play Typing Games for games.
 
-Features:
-- Grade selector: KG, Grade 1, Grade 2, Grade 3
-- Multiple lessons per grade
-- Exact text matching for successful completion
-- Feedback on mistakes and character-match percentage
-- Three stars for completed lessons
-- Progress tracking stored in the browser using localStorage
-- No login or internet connection required after the files are downloaded
-
-Note:
-Progress is saved only in the same browser on the same device. Clearing browser data may reset progress.
+Progress for original lessons is saved locally in the same browser/device.
+No internet connection is required after extraction.

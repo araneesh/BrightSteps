@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightSteps | Typing Practice</title>
+<style>
+:root{--blue:#3b82f6;--navy:#16324f;--mint:#dff7ec;--yellow:#fff4c2;--pink:#ffe5ec;--bg:#f5f8ff;--ink:#243247}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.55rem;font-weight:800}.tagline{font-size:.92rem;margin-top:4px}
+nav a{color:white;text-decoration:none;font-weight:bold;margin-left:16px}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.hero{background:white;border-radius:22px;padding:25px;box-shadow:0 6px 24px #22335512}
+.hero h1{margin:0 0 8px;color:var(--navy)}.hero p{margin:0;color:#53657c;line-height:1.5}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+label{display:block;font-weight:bold;margin-bottom:7px}select,textarea,button{font:inherit;border-radius:12px}
+select{width:100%;padding:12px;border:1px solid #ccd7e5;background:white}
+.workspace{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.panel{background:white;border-radius:20px;padding:20px;box-shadow:0 6px 24px #22335510}
+.panel h2{margin:0 0 14px;color:var(--navy);font-size:1.2rem}
+.lesson-text{background:var(--yellow);border:2px dashed #e6c64d;border-radius:15px;padding:18px;font-size:1.35rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:125px}
+.hint{font-size:.9rem;color:#607086;margin:10px 0}
+textarea{width:100%;min-height:150px;padding:14px;border:2px solid #d6dfeb;resize:vertical;line-height:1.6}
+textarea:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{border:0;padding:12px 17px;font-weight:bold;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef8;color:var(--navy)}.next{background:#16a34a;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{margin-top:14px;border-radius:13px;padding:14px;background:#f0f5fb;line-height:1.5;min-height:56px}
+.feedback.good{background:var(--mint);color:#14532d}.feedback.try{background:var(--pink);color:#9f1239}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 3px 12px #2233550c;flex:1;min-width:130px}
+.stat strong{display:block;font-size:1.35rem;color:#6d28d9;margin-bottom:3px}
+.progress{height:10px;background:#e5eaf3;border-radius:99px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#3b82f6);transition:width .3s}
+footer{text-align:center;color:#718096;padding:25px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}header{align-items:flex-start}nav a{margin-left:0;margin-right:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">🌟 BrightSteps</div><div class="tagline">Learn • Play • Grow</div></div>
+  <nav><a href="index.html">Home</a><a href="typing-practice.html">Typing Practice</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Typing Practice</h1>
+    <p>Learn each lesson by typing it carefully. Choose your grade and lesson, then press <b>Check My Typing</b>. Earn stars as you improve!</p>
+  </section>
+  <div class="controls">
+    <div><label for="grade">Choose Grade</label><select id="grade">
+      <option value="KG">Kindergarten (KG)</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option>
+    </select></div>
+    <div><label for="lesson">Choose Lesson</label><select id="lesson"></select></div>
+  </div>
+  <section class="workspace">
+    <div class="panel">
+      <h2 id="lessonTitle">Lesson 1</h2>
+      <div class="lesson-text" id="prompt" aria-live="polite"></div>
+      <p class="hint" id="lessonHint">Take your time. Accuracy comes first!</p>
+      <div class="stats">
+        <div class="stat"><strong id="lessonStars">☆ ☆ ☆</strong><span>Lesson stars</span></div>
+        <div class="stat"><strong id="gradeProgress">0%</strong><span>Grade progress</span></div>
+      </div>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+    </div>
+    <div class="panel">
+      <h2>⌨️ Your typing area</h2>
+      <textarea id="typing" placeholder="Click here and type the lesson exactly as shown…" spellcheck="false" autocapitalize="off"></textarea>
+      <div class="buttons">
+        <button class="primary" id="check">Check My Typing</button>
+        <button class="secondary" id="reset">Try Again</button>
+        <button class="next" id="next" disabled>Next Lesson →</button>
+      </div>
+      <div class="feedback" id="feedback" role="status">Ready? Start typing the lesson above.</div>
+    </div>
+  </section>
+</main>
+<footer>BrightSteps • Small steps make big learning 🌈</footer>
+<script>
+const curriculum = {
+"KG":[
+["Letters A–E","A B C D E","Type the five capital letters with spaces."],
+["Letters a–e","a b c d e","Practice lowercase letters."],
+["Letters F–J","F G H I J","Look at each letter carefully."],
+["Numbers 1–5","1 2 3 4 5","Type the numbers in order."],
+["My First Words","cat sun hat dog","Type these simple words."],
+["A Simple Line","I can hop.","Remember the capital I and full stop."]
+],
+"1":[
+["Alphabet Practice","A B C D E F G H I J","Practice the first ten capital letters."],
+["Small Letters","a b c d e f g h i j","Practice lowercase letters."],
+["Phonics Words","cat bat mat pin","Read and type each word."],
+["Sight Words","the is my we","Practice common sight words."],
+["Simple Sentence","I see a red sun.","Use spaces and the full stop."],
+["My School","I go to school.","Type the sentence carefully."]
+],
+"2":[
+["Word Practice","little garden happy","Type each word with correct spelling."],
+["Action Words","run jump play read","Practice action words."],
+["A Sentence","The bird can fly in the sky.","Keep the spaces between words."],
+["Punctuation","Where is my book?","Notice the question mark."],
+["Short Paragraph","I have a small garden. I water the plants every day.","Type both sentences."],
+["Good Habits","I wash my hands before eating.","Practice a helpful sentence."]
+],
+"3":[
+["Vocabulary","bright careful journey friendly","Type the vocabulary words."],
+["Grammar Practice","She reads a book. They play outside.","Notice the verbs and punctuation."],
+["Sentence Practice","The little puppy ran across the green garden.","Type the complete sentence."],
+["Punctuation Practice","What a beautiful day! Are you ready?","Notice the exclamation and question marks."],
+["Short Paragraph","Reading every day helps me learn new words. I enjoy stories and share them with my friends.","Type the paragraph exactly."],
+["My Learning Goal","I will practice typing every day to become faster and more accurate.","Focus on accuracy first."]
+]};
+const gradeEl=document.getElementById('grade'), lessonEl=document.getElementById('lesson'), promptEl=document.getElementById('prompt'), typingEl=document.getElementById('typing');
+const feedback=document.getElementById('feedback'), nextBtn=document.getElementById('next');
+let current=0, passed=false;
+const key=(g,i)=>`brightsteps-stars-${g}-${i}`;
+function loadGrade(){
+ const items=curriculum[gradeEl.value];lessonEl.innerHTML='';
+ items.forEach((item,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`Lesson ${i+1}: ${item[0]}`;lessonEl.appendChild(opt)});
+ current=0;lessonEl.value='0';loadLesson();
+}
+function loadLesson(){
+ current=Number(lessonEl.value);const item=curriculum[gradeEl.value][current];
+ document.getElementById('lessonTitle').textContent=`Lesson ${current+1}: ${item[0]}`;
+ promptEl.textContent=item[1];document.getElementById('lessonHint').textContent=item[2];
+ typingEl.value='';passed=Boolean(localStorage.getItem(key(gradeEl.value,current)));nextBtn.disabled=!passed;
+ feedback.className='feedback';feedback.textContent=passed?'You have completed this lesson before. You can practice again!':'Ready? Start typing the lesson above.';
+ updateStats();typingEl.focus();
+}
+function updateStats(){
+ const g=gradeEl.value,n=curriculum[g].length;let earned=0;
+ for(let i=0;i<n;i++)if(localStorage.getItem(key(g,i)))earned++;
+ const percent=Math.round(earned/n*100);document.getElementById('gradeProgress').textContent=percent+'%';
+ document.getElementById('progressBar').style.width=percent+'%';
+ document.getElementById('lessonStars').textContent=localStorage.getItem(key(g,current))?'⭐ ⭐ ⭐':'☆ ☆ ☆';
+}
+document.getElementById('check').addEventListener('click',()=>{
+ const target=promptEl.textContent, typed=typingEl.value;
+ if(typed===target){
+   localStorage.setItem(key(gradeEl.value,current),'1');passed=true;nextBtn.disabled=false;
+   feedback.className='feedback good';feedback.textContent='🎉 Excellent! Perfect typing. You earned 3 stars for this lesson!';
+ }else{
+   let correct=0;for(let i=0;i<Math.min(target.length,typed.length);i++){if(target[i]===typed[i])correct++}
+   const accuracy=target.length?Math.round(correct/target.length*100):0;
+   feedback.className='feedback try';feedback.textContent=`Almost there! ${accuracy}% of the characters match. Check spelling, spaces, capital letters, and punctuation, then try again.`;
+ }
+ updateStats();
+});
+document.getElementById('reset').addEventListener('click',()=>{typingEl.value='';feedback.className='feedback';feedback.textContent='Try again. Type the lesson exactly as shown.';nextBtn.disabled=!passed;typingEl.focus()});
+nextBtn.addEventListener('click',()=>{if(current<curriculum[gradeEl.value].length-1){lessonEl.value=String(current+1);loadLesson()}else{feedback.className='feedback good';feedback.textContent='🏆 You finished all lessons in this grade! Choose another grade to keep learning.';nextBtn.disabled=true}});
+gradeEl.addEventListener('change',loadGrade);lessonEl.addEventListener('change',loadLesson);
+loadGrade();
+</script>
+</body>
+</html>
